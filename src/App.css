@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+header{
+    background-color: var(--bg-color);
+    transition: all 0.3s ease;
+    color: var(--text-color);
+}
+
+main{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+.search{
+    background-color: var(--searchBar-bg);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+.search::placeholder{
+    color: var(--text-color);
+}
+.card{
+    background-color: var(--card-bg);
+    transition: all 0.3s ease;
+    color: var(--text-color);
+}
+.card .para{
+    color: var(--card-para);
+    transition: all 0.3s ease;
+}

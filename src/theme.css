@@ -1,0 +1,28 @@
+:root {
+  /* Light Theme Variables */
+  --bg-color: #eeecec;
+  --text-color: hsl(0, 0%, 10%);
+  --card-bg: #f5f5f5;
+  --card-para: #b5b5b5;
+  --card-text: #343434;
+  --button-text: #ffffff;
+  --searchBar-bg: #fff;
+
+   /* Shimmer placeholders */
+  --shimmer-card-bg: #ffffff;
+  --shimmer-line: #d4d4d4;
+}
+
+[data-theme="dark"] {
+  /* Dark Theme Variables */
+  --bg-color: #1e1e1e;
+  --text-color: #f5f5f5;
+  --card-para: #b5b5b5;
+  --card-bg: #2c2c2c;
+  --button-text: #ffffff;
+  --searchBar-bg: #3a3939;
+
+   /* Shimmer placeholders */
+  --shimmer-card-bg: #2c2c2c;
+  --shimmer-line: #4a4a4a;
+}
