@@ -5,14 +5,15 @@ import ShimmerCardList from './ShimmerCardList';
 export default function CountriesList({ query, region }) {
   const [countries, setCountries] = useState([]);
    const [loading, setLoading] = useState(true);
-   console.log(region);
    
   useEffect(() => {
     async function fetchCountries() {
       try {
-        const response = await fetch("http://localhost:3000/")
+        const response = await fetch("/api/countries")
         const data = await response.json()
-        setCountries(data.data)
+        setCountries(data)
+        console.log(data);
+        
       } 
       catch (err) {
          console.error("Error fetching countries:", err);
@@ -30,16 +31,15 @@ export default function CountriesList({ query, region }) {
   <ShimmerCardList /> 
 )
 
-  const filteredCountries = countries.filter((country) =>{
-    if (region) {
-      return country.name.toLowerCase().includes(query) && (country.region === region)
-    }
-    else{
+  const filteredCountries = countries?.filter((country) =>{
+    if(region){
+      return country.name.toLowerCase().includes(query) && country.region === region
+    }else{
       return country.name.toLowerCase().includes(query)
     }
   })
 
-        if(filteredCountries.length === 0 ){
+        if(filteredCountries?.length === 0 ){
           return <div className="text-center pt-8 text-red-500 text-2xl">Country not found...</div>
         }
   
@@ -47,7 +47,7 @@ export default function CountriesList({ query, region }) {
     
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
          {filteredCountries
-        .map((country) => (
+        ?.map((country) => (
           <CountryCard
             key={country.name}
             name={country.name}

@@ -9,6 +9,7 @@ export default function CountryDetail() {
 
   const [countryData, setCountryData] = useState(null);
   const [isError, setIsError] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   async function setCountryState(data) {
     setCountryData({
@@ -26,16 +27,16 @@ export default function CountryDetail() {
     });
 
     if (data.borders && data.borders.length > 0) {
-      const res = await fetch(`http://loaclhost:3000/borders/${name}`);
-      const borderCountriesList = await res.json();
-      const borderCountriesName = borderCountriesList.data.map((c) => c.name);
+      const res = await fetch(`/api/borders/${name}`);
+      const borderCountriesList = await res.json();      
+      const borderCountriesName = borderCountriesList.map((c) => c.name);
 
       setCountryData((prev) => ({
         ...prev,
         borders: borderCountriesName,
       }));
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    
   }
 
   useEffect(() => {
@@ -45,12 +46,14 @@ export default function CountryDetail() {
   }, [state]);
   
   useEffect(() => {
-    
     async function fetchData() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setLoading(true)
       try {
-        const response = await fetch(`http://loaclhost:3000/${name}`);
+        const response = await fetch(`/api/name/${name}`);
         const [countryList] = await response.json();
         setCountryState(countryList)
+        setLoading(false)
       } catch (err) {
         console.log("Error fetching data:", err);
         setIsError(true);
@@ -79,7 +82,7 @@ export default function CountryDetail() {
         &larr; &nbsp; Back
       </button>
 
-      { countryData === null
+      { loading
        ?
        ( <CountryDetailShimmer />)
      : 
@@ -98,39 +101,39 @@ export default function CountryDetail() {
           <div className="grid sm:grid-cols-2 gap-y-4 gap-x-10 mb-8">
             <p>
               <b>Native Name:</b>{" "}
-              <span className="card para">{countryData.nativeName}</span>
+              <span className="para">{countryData.nativeName}</span>
             </p>
             <p>
               <b>Population:</b>{" "}
-              <span className="card para">
+              <span className="para" >
                 {countryData.population.toLocaleString("en-IN")}
               </span>
             </p>
             <p>
               <b>Region:</b>{" "}
-              <span className="card para">{countryData.region}</span>
+              <span className="para">{countryData.region}</span>
             </p>
             <p>
               <b>Sub Region:</b>{" "}
-              <span className="card para">{countryData.subregion}</span>
+              <span className="para">{countryData.subregion}</span>
             </p>
             <p>
               <b>Capital:</b>{" "}
-              <span className="card para">{countryData.capital}</span>
+              <span className="para">{countryData.capital}</span>
             </p>
             <p>
               <b>Area:</b>{" "}
-              <span className="card para">
+              <span className="para">
                 {countryData.area} km<sup>2</sup>
               </span>
             </p>
             <p>
               <b>Currencies:</b>{" "}
-              <span className="card para">{countryData.currencies}</span>
+              <span className="para">{countryData.currencies}</span>
             </p>
             <p>
               <b>Languages:</b>{" "}
-              <span className="card para">{countryData.languages}</span>
+              <span className="para">{countryData.languages}</span>
             </p>
           </div>
 

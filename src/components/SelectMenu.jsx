@@ -1,4 +1,3 @@
-import React from 'react'
 
 export default function SelectMenu({setRegion}) {
   const regions = ['Asia', 'Africa', 'Americas', 'Europe', 'Oceania' ]

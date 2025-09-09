@@ -17,14 +17,14 @@ main{
     transition: all 0.3s ease;
 }
 .search::placeholder{
-    color: var(--text-color);
+    color: var(--card-text);
 }
 .card{
     background-color: var(--card-bg);
     transition: all 0.3s ease;
     color: var(--text-color);
 }
-.card .para{
-    color: var(--card-para);
+ .para{
+    color: var(--card-text);
     transition: all 0.3s ease;
 }
